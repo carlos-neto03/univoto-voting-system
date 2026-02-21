@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UniVoto - Candidatos</title>
+
+    <!-- Estilos Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+        
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light px-4">
+        <a class="navbar-brand fw-bold" href="#">UniVoto</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="home.html">Início</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Resultados</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Ajuda</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Botão de acessibilidade flutuante  -->
+    <button id="btnAcessibilidade" class="btn btn-acessibilidade" type="button" data-bs-toggle="offcanvas" data-bs-target="#acessibilidadeMenu" aria-controls="acessibilidadeMenu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" class="bi bi-list" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 0-1h11a.5.5 0 0 1 0 1h-11zm0-4a.5.5 0 0 1 0-1h11a.5.5 0 0 1 0 1h-11zm0-4a.5.5 0 0 1 0-1h11a.5.5 0 0 1 0 1h-11z" />
+        </svg>
+    </button>
+
+    <!-- Conteúdo principal -->
+    <main class="container mt-5">
+        <h2 class="text-center fw-bold mb-4">Listas Candidatas</h2>
+
+        <!-- Lista A -->
+        <div class="candidato-box">
+            <img src="img/listaA.png" alt="Logo Lista A" />
+            <div class="candidato-conteudo">
+                <h5>Lista A</h5>
+                <p>A <strong>“Lista A”</strong> é uma candidatura dinâmica e inovadora, focada em representar os estudantes com transparência e compromisso. O nosso objetivo é criar um núcleo mais unido, participativo e cheio de novas oportunidades!</p>
+                <a href="#" class="btn btn-caixa">Ver mais</a>
+            </div>
+        </div>
+
+        <!-- Lista B -->
+        <div class="candidato-box">
+            <img src="img/listaB.png" alt="Logo Lista B" />
+            <div class="candidato-conteudo">
+                <h5>Lista B</h5>
+                <p>A <strong>“Lista B”</strong> traz uma visão renovada e focada na mudança, apostando na proximidade com os estudantes. Queremos um núcleo mais inclusivo, ativo e cheio de iniciativas que fazem a diferença!</p>
+                <a href="#" class="btn btn-caixa">Ver mais</a>
+            </div>
+        </div>
+
+        <!-- Lista C -->
+        <div class="candidato-box">
+            <img src="img/listaC.png" alt="Logo Lista C" />
+            <div class="candidato-conteudo">
+                <h5>Lista C</h5>
+                <p>A <strong>“Lista C”</strong> representa a voz dos estudantes, com propostas ambiciosas e uma equipa dedicada. O nosso compromisso é trazer inovação, união e novas oportunidades para todos!</p>
+                <a href="#" class="btn btn-caixa">Ver mais</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Painel de acessibilidade -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="acessibilidadeMenu" aria-labelledby="acessibilidadeMenuLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title fw-bold" id="acessibilidadeMenuLabel">Acessibilidade</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="list-unstyled">
+                <li class="mb-3"><button onclick="alternarModoEscuro()" class="btn w-100 btn-outline-dark">🌙 Modo Escuro</button></li>
+                <li class="mb-3"><button onclick="aumentarFonte()" class="btn w-100 btn-outline-dark">➕ Aumentar Fonte</button></li>
+                <li><button onclick="diminuirFonte()" class="btn w-100 btn-outline-dark">➖ Diminuir Fonte</button></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        const btnAcess = document.getElementById("btnAcessibilidade");
+        const menu = document.getElementById("acessibilidadeMenu");
+
+        menu.addEventListener("show.bs.offcanvas", () => {
+            btnAcess.style.display = "none";
+        });
+
+        menu.addEventListener("hidden.bs.offcanvas", () => {
+            btnAcess.style.display = "block";
+        });
+    </script>
+
+</body>
+</html>
